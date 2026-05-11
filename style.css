@@ -1,0 +1,203 @@
+/*O '*' seleciona todos os elementos. 
+   O 'box-sizing: border-box' garante que o preenchimento (padding) e a borda 
+   não aumentem o tamanho total definido para os elementos.*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Configurações básicas do corpo da página */
+body {
+    background-color: rgb(105, 177, 241);
+    margin: 0;
+    font-family: Candara;
+    text-align: center;
+}
+
+/* Configurações para os parágrafos */
+p{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/*Cabeçalho*/
+header {
+    /*Cria um efeito gradual de uma cor azul forte para uma mais clara*/
+    background: linear-gradient(135deg, rgb(5, 58, 192), rgb(72, 126, 243));
+    color: white;
+    padding: 20px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    /*Organiza os elementos verticalmente, em colunas*/
+    align-items: center;
+    height: auto;
+
+}
+
+/*id Titulo*/
+#titulo {
+    font-size: 36px;
+    font-weight: bold;
+    /*bold = negrito*/
+    margin-right: 20px;
+}
+
+/*id Subtitulo*/
+#subtitulo {
+    font-size: 24px;
+    color: rgb(195, 214, 255);
+    align-self: center;
+    /*Centraliza o subtítulo dentro do cabeçalho*/
+}
+
+/*id Menu*/
+#menu {
+    display: flex;
+    gap: 15px;
+    /*Espaçamento entre os elementos*/
+    margin-top: 20px;
+    align-items: center;
+    height: auto;
+
+}
+
+/*Classe Opções, que é usada para os links do menu*/
+.opcoes {
+    max-width: 200px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    /*Arredonda os cantos do botão*/
+    background-color: rgb(72, 126, 243);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+/*Caso o usuário passe o mouse sobre o link, muda a cor de fundo e o texto*/
+.opcoes:hover {
+    background-color: rgb(195, 214, 255);
+    color: rgb(72, 126, 243);
+}
+
+/*Item da lista*/
+li {
+    list-style: none;
+    /*Tirando a marcação de lista*/
+}
+
+/*Classe Main, que é usada para o conteúdo principal da página*/
+.main {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    /* Se não couber um ao lado do outro, eles pulam para a linha de baixo */
+}
+
+/*Classe Card, que é usada para os cartões de conteúdo*/
+.card {
+    background-color: rgb(255, 255, 255);
+    width: 420px;
+    min-height: 400px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /*Deixa uma sombra ao redor do card*/
+}
+
+/*Configurações para o título dentro do card*/
+.card h2 {
+    color: rgb(37, 21, 102);
+    margin-bottom: 20px;
+}
+
+/*Configurações para os botões dentro do card*/
+.botoes {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/*Configurações para os botões dentro do card*/
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgb(195, 214, 255);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+/*Configurações para os campos de entrada (input) dentro do formulário*/
+input {
+    border: none; /*Tirando a borda padrão*/
+    gap: 10px;
+    padding: 10px;
+
+}
+
+/*Configurações para os campos de entrada (input) para quando o usuário clica neles)*/
+input:focus {
+    outline: none; /*Tirando a borda de foco padrão*/
+    box-shadow: 0 0 5px rgb(72, 126, 243); /*Adicionando uma sombra azul ao redor do campo de entrada quando ele estiver em foco*/
+}
+
+/*Configurações para o formulário dentro do card de boletim*/
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: left;
+}
+
+/*Configurações para a tabela dentro do card de boletim*/
+table {
+    width: 100%;
+    border-collapse: collapse;
+    /* Junta as bordas das células */
+    margin-top: 15px;
+}
+
+/* configurações para a classe card-boletim*/
+.card-boletim {
+    background-color: rgb(255, 255, 255);
+    width: 90%;
+    min-height: auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: auto;
+}
+
+/*id boletim*/
+#Boletim {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: left;
+}
+
+/*Rodapé*/
+#rodape {
+    background: linear-gradient(135deg, rgb(5, 58, 192), rgb(72, 126, 243));
+    color: white;
+    padding: 20px;
+    margin-top: 40px;
+    text-align: center;
+}

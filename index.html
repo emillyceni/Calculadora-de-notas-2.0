@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <!-- Sistema para lançar notas de múltiplas 
+disciplinas, calcular médias ponderadas, indicar 
+situação do aluno (aprovado, recuperação, 
+reprovado) e exibir o boletim completo em tabela.  -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sistema para lançar notas de múltiplas disciplinas, calcular médias ponderadas, indicar situação do aluno (aprovado, recuperação, reprovado) e exibir o boletim completo em tabela.">
+    <meta name="author" content="André Luis, Emilly Pereira, Fábily, Flávia, Gabriel, Lucas, Vitór Hugo">
+    <!-- Importando o arquivo CSS da pasta -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Importando o Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>FOLOOW</title>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <h1 id="titulo">FOLOOW</h1>
+        <h3 id="subtitulo">Calculadora de Notas Escolares</h3>
+        <!-- Menu de navegação -->
+        <nav id="menu">
+            <!-- Botões que Usam âncoras "#" para navegar para as seções correspondentes.
+             o "href = "#aluno" vai atrás do id = "aluno" -->
+            <a href="#aluno" class="opcoes">Cadastrar Aluno</a>
+            <a href="#nota" class="opcoes">Adicionar Nota</a>
+            <a href="#boletim" class="opcoes">Exibir Boletim</a>
+            <br><!--Quebra de linha-->
+        </nav>
+
+        <!-- Regras do sistema. Ultilizando uma lista não ordenada -->
+        <ul>
+            <br> <!--Quebra de linha-->
+            <li>
+                O sistema declara apenas alunos com media final maior ou igual a 6 como aprovados.
+                Alunos com media final entre 3 e 6 estão em recuperação.
+                Aqueles com media final menores que 3 estão reprovados.
+            </li>
+            <li>
+                O sistema calcula a média ponderada das notas, atribuindo pesos diferentes para cada bimestre.
+                O 1° bimestre tem peso 1, o 2° bimestre tem peso 2, o 3° bimestre tem peso 3 e o 4° bimestre tem peso 4.
+            </li>
+        </ul>
+
+    </header>
+    <!--Fim do cabeçalho-->
+
+    <!-- Conteúdo principal -->
+    <main>
+        <div class="main">
+            <div class="card">
+                <!-- Card para cadastrar aluno -->
+                <div id="aluno">
+                    <h2>Cadastrar Aluno</h2>
+                    <p>Cadastre os dados do estudante</p>
+                </div>
+                <div>
+                    <form id="alunoForm"> <!-- Esse id é usado no javascript -->
+
+                        <div>
+                            <!-- O label é um elemento de formulário que define um rótulo para um elemento de entrada.-->
+                            <label for="nomeAluno"><strong>Nome do aluno:</strong></label>
+                            <!--Input é um elemento de formulário que permite ao usuário inserir texto.-->
+                            <input type="text" id="nomeAluno" placeholder="ex: Bartolomeu Joaquin" required>
+                        </div>
+
+                        <div>
+                            <label for="matriculaAluno"><strong>Matrícula do aluno:</strong></label>
+                            <input type="text" id="matriculaAluno" placeholder="000000" required>
+                        </div>
+
+                        <div>
+                            <label for="turmaAluno"><strong>Turma:</strong></label>
+                            <!-- O select é um elemento de formulário que permite ao usuário escolher uma opção de uma lista suspensa. -->
+                            <select id="turmaAluno" required>
+                                <option value=""><strong>Selecione uma turma</strong></option>
+                                <option value="1">1° ano</option>
+                                <option value="2">2° ano</option>
+                                <option value="3">3° ano</option>
+                            </select>
+                        </div>
+
+                        <div class="botoes">
+                            <!--É ultilizado uma classe do bootstrap para estilizar os botões-->
+                            <button type="submit" class="btn btn-primary">Cadastrar Aluno</button>
+                            <button type="reset" class="btn btn-secondary">Limpar</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <!-- Card para adicionar nota -->
+                <section id="nota">
+                    <h2>Adicionar Nota</h2>
+                    <p>Adicione as notas do aluno</p>
+
+                    <div>
+                        <form id="notaForm">
+                            <div>
+                                <label for="alunoSelect"><strong>Aluno:</strong></label>
+                                <select id="alunoSelect" required>
+                                    <option value=""><strong>Selecione um aluno</strong></option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="disciplinaSelect"><strong>Disciplina:</strong></label>
+                                <select id="disciplinaSelect" required>
+                                    <option value=""><strong>Selecione uma disciplina</strong></option>
+                                    <option value="Fundamentos e Desenvolvimento Web">
+                                        Fundamentos e Desenvolvimento Web</option>
+                                    <option value="Engenharia de Software">
+                                        Engenharia de Software</option>
+                                    <option value="Laboratório de Redes">
+                                        Laboratório de Redes</option>
+                                    <option value="Montagem e Manutenção">
+                                        Montagem e Manutenção</option>
+                                    <option value="Projeto Integrador I">
+                                        Projeto Integrador I</option>
+                                    <option value="Programação II">
+                                        Programação II</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="bimestreSelect"><strong>Bimestre:</strong></label>
+                                <select id="bimestreSelect" required>
+                                    <option value=""><strong>Selecione um bimestre</strong></option>
+                                    <option value="1">1° Bimestre</option>
+                                    <option value="2">2° Bimestre</option>
+                                    <option value="3">3° Bimestre</option>
+                                    <option value="4">4° Bimestre</option>
+                                </select>
+                                <br>
+                                <label for="notaInput"><strong>Nota:</strong></label>
+                                <input type="number" id="notaInput" placeholder="0-10" min="0" max="10" required>
+
+
+                            </div>
+
+                            <div class="botoes">
+                                <button type="submit" class="btn btn-primary">Cadastrar Nota</button>
+                                <button type="reset" class="btn btn-secondary">Limpar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                </section>
+            </div>
+        </div>
+
+
+
+        <!-- Card para exibir boletim -->
+        <div class="card-boletim">
+            <section id="boletim">
+                <h2>Boletim do Aluno</h2>
+                <p>Visualize o boletim do aluno</p>
+                <div>
+                    <label for="boletimSelect"><strong>Aluno:</strong></label>
+                    <select id="boletimSelect" required>
+                        <option value=""><strong>Selecione um aluno</strong></option>
+                    </select>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Disciplina</th>
+                                <th>Nota 1</th>
+                                <th>Nota 2</th>
+                                <th>Nota 3</th>
+                                <th>Nota 4</th>
+                                <th>Média</th>
+                                <th>Situação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaBoletim">
+
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer id="rodape">
+        <h6>TRABALHO FINAL <br>Fundamentos de Desenvolvimento Web</h6>
+        <h6> André Luis, Emilly Pereira, Fábily, Flávia, Gabriel, Lucas, Vitór Hugo</h6>
+    </footer>
+
+    <!-- Importando o arquivo JavaScript da pasta -->
+    <script src="script.js"></script>
+</body>
+
+</html>
